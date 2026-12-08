@@ -1,0 +1,63 @@
+#
+# Changes to this file will be overwritten by `trmnlp pull`.
+#
+# Docs: https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins#h_581fb988f0
+#
+---
+strategy: polling
+no_screen_padding: "no"
+dark_mode: "no"
+static_data: ""
+polling_verb: get
+framework_version: latest
+polling_url: ""
+polling_headers: ""
+name: Countdown
+description: "Recurring and one-time countdown."
+refresh_interval: 3600
+custom_fields:
+  - keyname: custom_name
+    field_type: text
+    name: Event name
+    description: Give the countdown a meaningful name.
+    default: Christmas
+  - keyname: target_month
+    field_type: select
+    name: Countdown month
+    description: Choose the month of the recurring date.
+    options:
+      - January
+      - February
+      - March
+      - April
+      - May
+      - June
+      - July
+      - August
+      - September
+      - October
+      - November
+      - December
+    default: December
+  - keyname: target_day
+    field_type: number
+    name: Countdown day
+    description: Choose the day of the month.
+    min: 1
+    max: 31
+    step: 1
+    default: 25
+  - keyname: target_year
+    field_type: number
+    name: Target year (optional)
+    description: Set a year for a one-time event. Leave blank for a recurring annual countdown.
+    min: 2026
+    max: 2100
+    step: 1
+  - keyname: author_bio
+    name: About This Plugin
+    category: calendar,custom
+    field_type: author_bio
+    description: A really cool countdown app for TRMNL
+    github_url: https://github.com/Sebminecrafter/trmnl-countdown
+    learn_more_url: https://github.com/Sebminecrafter/trmnl-countdown#TRMNL-Countdown

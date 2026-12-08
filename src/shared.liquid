@@ -1,0 +1,107 @@
+{% assign target_month = trmnl.plugin_settings.custom_fields_values.target_month %}
+{% assign target_day = trmnl.plugin_settings.custom_fields_values.target_day %}
+{% assign custom_name = trmnl.plugin_settings.custom_fields_values.custom_name %}
+{% assign target_year_setting = trmnl.plugin_settings.custom_fields_values.target_year %}
+{% if target_month != blank and target_day != blank %}
+  {% assign target_month_normalized = target_month | downcase %}
+  {% assign today_date = trmnl.system.timestamp_utc | plus: trmnl.user.utc_offset | date: "%Y-%m-%d" %}
+  {% assign today_timestamp = today_date | date: "%s" | plus: 0 %}
+  {% assign target_year = today_date | date: "%Y" | plus: 0 %}
+  {% assign target_day_number = target_day | plus: 0 %}
+  {% assign month_number = "1" %}
+  {% case target_month_normalized %}
+    {% when "january" %}{% assign month_number = "01" %}
+    {% when "february" %}{% assign month_number = "02" %}
+    {% when "march" %}{% assign month_number = "03" %}
+    {% when "april" %}{% assign month_number = "04" %}
+    {% when "may" %}{% assign month_number = "05" %}
+    {% when "june" %}{% assign month_number = "06" %}
+    {% when "july" %}{% assign month_number = "07" %}
+    {% when "august" %}{% assign month_number = "08" %}
+    {% when "september" %}{% assign month_number = "09" %}
+    {% when "october" %}{% assign month_number = "10" %}
+    {% when "november" %}{% assign month_number = "11" %}
+    {% when "december" %}{% assign month_number = "12" %}
+  {% endcase %}
+  {% if target_day_number < 10 %}
+    {% assign day_number = "0" | append: target_day_number %}
+  {% else %}
+    {% assign day_number = target_day_number %}
+  {% endif %}
+
+  {% if target_year_setting != blank %}
+    {% assign target_year = target_year_setting | plus: 0 %}
+    {% assign candidate_iso = target_year | append: "-" | append: month_number | append: "-" | append: day_number %}
+    {% assign candidate_timestamp = candidate_iso | date: "%s" | plus: 0 %}
+    {% assign candidate_date_month = candidate_iso | date: "%B" %}
+    {% assign candidate_date_day = candidate_iso | date: "%d" | plus: 0 %}
+    {% assign candidate_month_check = candidate_iso | date: "%m" | plus: 0 %}
+    {% assign candidate_day_check = candidate_iso | date: "%d" | plus: 0 %}
+    {% assign month_number_check = month_number | plus: 0 %}
+    {% if candidate_month_check == month_number_check and candidate_day_check == target_day_number %}
+      {% assign target_date = candidate_date_month | append: " " | append: candidate_date_day | append: ", " | append: target_year %}
+      {% assign days_left = candidate_timestamp | minus: today_timestamp | divided_by: 86400 %}
+      {% assign countdown_type = "one-time" %}
+      {% if days_left >= 0 %}
+        {% assign year_start_iso = target_year | append: "-01-01" %}
+        {% assign year_start_timestamp = year_start_iso | date: "%s" | plus: 0 %}
+        {% assign elapsed = today_timestamp | minus: year_start_timestamp | divided_by: 86400 %}
+        {% assign event_span = candidate_timestamp | minus: year_start_timestamp | divided_by: 86400 %}
+        {% if event_span > 0 %}
+          {% assign progress_percent = elapsed | times: 100 | divided_by: event_span %}
+          {% if progress_percent > 100 %}{% assign progress_percent = 100 %}{% endif %}
+        {% else %}
+          {% assign progress_percent = 100 %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  {% else %}
+    {% assign countdown_type = "recurring" %}
+    {% assign first_year = today_date | date: "%Y" | plus: 0 %}
+    {% assign target_year = first_year %}
+    {% for attempt in (0..2) %}
+      {% assign candidate_iso = target_year | append: "-" | append: month_number | append: "-" | append: day_number %}
+      {% assign candidate_month_check = candidate_iso | date: "%m" | plus: 0 %}
+      {% assign candidate_day_check = candidate_iso | date: "%d" | plus: 0 %}
+      {% assign month_number_check = month_number | plus: 0 %}
+      {% if candidate_month_check == month_number_check and candidate_day_check == target_day_number %}
+        {% assign candidate_timestamp = candidate_iso | date: "%s" | plus: 0 %}
+        {% if candidate_timestamp >= today_timestamp %}
+          {% assign candidate_date_month = candidate_iso | date: "%B" %}
+          {% assign candidate_date_day = candidate_iso | date: "%d" | plus: 0 %}
+          {% assign target_date = candidate_date_month | append: " " | append: candidate_date_day %}
+          {% assign days_left = candidate_timestamp | minus: today_timestamp | divided_by: 86400 %}
+          {% assign previous_year = target_year | minus: 1 %}
+          {% assign previous_iso = previous_year | append: "-" | append: month_number | append: "-" | append: day_number %}
+          {% assign previous_month_check = previous_iso | date: "%m" | plus: 0 %}
+          {% assign previous_day_check = previous_iso | date: "%d" | plus: 0 %}
+          {% if previous_month_check == month_number_check and previous_day_check == target_day_number %}
+            {% assign previous_timestamp = previous_iso | date: "%s" | plus: 0 %}
+            {% assign event_span = candidate_timestamp | minus: previous_timestamp | divided_by: 86400 %}
+            {% assign elapsed = today_timestamp | minus: previous_timestamp | divided_by: 86400 %}
+            {% if event_span > 0 %}
+              {% assign progress_percent = elapsed | times: 100 | divided_by: event_span %}
+              {% if progress_percent > 100 %}{% assign progress_percent = 100 %}{% endif %}
+            {% else %}
+              {% assign progress_percent = 100 %}
+            {% endif %}
+          {% endif %}
+          {% break %}
+        {% endif %}
+      {% endif %}
+      {% assign target_year = target_year | plus: 1 %}
+    {% endfor %}
+  {% endif %}
+  {% if days_left >= 0 %}
+    {% assign weeks_left = days_left | divided_by: 7 %}
+    {% assign remaining_days = days_left | modulo: 7 %}
+  {% endif %}
+  {% if custom_name != blank %}
+    {% assign display_name = custom_name %}
+  {% else %}
+    {% assign display_name = target_date %}
+  {% endif %}
+{% endif %}
+<div class="title_bar absolute bottom--0 left--0 right--0">
+  <span class="title">Countdown - {{ display_name }}</span>
+</div>

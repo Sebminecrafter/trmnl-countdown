@@ -1,0 +1,18 @@
+<div class="layout layout--col layout--center">
+  {% if display_name != blank %}
+    {% if countdown_type == "one-time" and days_left < 0 %}
+      <span class="value value--small">{{ display_name }}</span>
+      <span class="title title--small">past event</span>
+    {% elsif days_left == 0 %}
+      <span class="value value--large">It's</span>
+      <span class="title title--small">{{ display_name }}!</span>
+    {% else %}
+      <span class="value value--large">{{ days_left }}</span>
+      <span class="title title--small">day{% if days_left != 1 %}s{% endif %} left</span>
+      <span class="label label--small">{{ display_name }}</span>
+    {% endif %}
+  {% else %}
+    <span class="value value--large">Set a date</span>
+    <span class="title title--small">M/D not set!</span>
+  {% endif %}
+</div>

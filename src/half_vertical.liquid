@@ -1,0 +1,38 @@
+<div class="layout layout--col layout--center">
+  {% if display_name != blank %}
+    {% if countdown_type == "one-time" and days_left < 0 %}
+      <span class="value value--large">{{ display_name }}</span>
+      <span class="title title--small">was {{ target_date }}</span>
+    {% elsif days_left == 0 %}
+      <span class="value value--large">It's</span>
+      <span class="title title--small">{{ display_name }}!</span>
+    {% else %}
+      <span class="value value--large">{{ days_left }}</span>
+      <span class="title title--small">day{% if days_left != 1 %}s{% endif %} left</span>
+      <span class="title title--base">{{ display_name }}</span>
+      <span class="label label--small">{{ target_date }}</span>
+      {% if weeks_left > 0 %}<span class="label label--small">{{ weeks_left }} weeks + {{ remaining_days }} days</span>{% endif %}
+      {% if progress_percent != blank %}
+        <style>
+          .cycle-progress-vertical {
+            width: 12rem;
+            height: 0.6rem;
+            border: 2px solid #111;
+            padding: 2px;
+          }
+          .cycle-progress-vertical__fill {
+            height: 100%;
+            width: {{ progress_percent }}%;
+            background: #111;
+          }
+        </style>
+        <div class="cycle-progress-vertical">
+          <div class="cycle-progress-vertical__fill"></div>
+        </div>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <span class="value value--large">Set a date</span>
+    <span class="title title--small">Choose a valid month and day in plugin options</span>
+  {% endif %}
+</div>

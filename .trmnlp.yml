@@ -1,0 +1,13 @@
+---
+watch:
+  - ".trmnlp.yml"
+  - src
+# Local preview timezone. Use an IANA timezone name.
+time_zone: America/New_York
+custom_fields:
+  custom_name: Christmas
+  target_month: December
+  target_day: 25
+  target_year:
+variables:
+  trmnl: {}

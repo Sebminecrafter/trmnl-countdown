@@ -1,0 +1,46 @@
+<div class="layout layout--col layout--center">
+  {% if display_name != blank %}
+    {% if countdown_type == "one-time" and days_left < 0 %}
+      <span class="value value--xxlarge">{{ display_name }}</span>
+      <span class="title title--base">was {{ target_date }}</span>
+    {% elsif days_left == 0 %}
+      <span class="value value--xxlarge">TODAY</span>
+      <span class="title title--base">{{ display_name }}</span>
+    {% else %}
+      <div class="w--full flex flex--row flex--center">
+        <div class="flex flex--col flex--center">
+          <span class="value value--xxlarge">{{ days_left }}</span>
+          <span class="title title--base">day{% if days_left != 1 %}s{% endif %} left</span>
+        </div>
+        <div class="flex flex--col flex--left">
+          <span class="title title--large">{{ display_name }}</span>
+          <span class="label label--small">{{ target_date }}</span>
+        </div>
+      </div>
+      {% if weeks_left > 0 %}
+        <span class="title title--small">{{ weeks_left }} week{% if weeks_left != 1 %}s{% endif %}{% if remaining_days > 0 %} + {{ remaining_days }} day{% if remaining_days != 1 %}s{% endif %}{% endif %}</span>
+      {% endif %}
+      {% if progress_percent != blank %}
+        <style>
+          .cycle-progress-full {
+            width: 28rem;
+            height: 0.7rem;
+            border: 2px solid #111;
+            padding: 2px;
+          }
+          .cycle-progress-full__fill {
+            height: 100%;
+            width: {{ progress_percent }}%;
+            background: #111;
+          }
+        </style>
+        <div class="cycle-progress-full">
+          <div class="cycle-progress-full__fill"></div>
+        </div>
+      {% endif %}
+    {% endif %}
+  {% else %}
+    <span class="value value--large">Set a date</span>
+    <span class="title title--base">Choose a valid month and day in plugin options</span>
+  {% endif %}
+</div>
