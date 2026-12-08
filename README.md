@@ -26,6 +26,19 @@ Configure the countdown from the plugin settings:
 
 The included local preview values are configured in [.trmnlp.yml](.trmnlp.yml).
 
+## Preview
+
+Here are some example images of how the plugin looks:
+
+Full:
+![!Full](.github/assets/full.png)
+Half horizontal:
+![!Half Horizontal](.github/assets/half-horizontal.png)
+Half vertical:
+![Half Vertical](.github/assets/half-vertical.png)
+Quadrant:
+![!Quadrant](.github/assets/quadrant.png)
+
 ## Previewing Locally
 
 This project uses `trmnlp`.
