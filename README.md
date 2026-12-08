@@ -64,6 +64,10 @@ trmnlp serve
 
 The server watches the project and updates when files in `src/` or `.trmnlp.yml` change.
 
+The demo images in `.github/assets/` are regenerated and committed automatically when
+`src/` or `.trmnlp.yml` changes. You can also run the **Update demo images** workflow
+manually from the repository's Actions tab.
+
 ## Linting
 
 Check the plugin templates against TRMNL best practices:

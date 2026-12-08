@@ -1,0 +1,54 @@
+name: Update demo images
+
+on:
+  push:
+    paths:
+      - ".trmnlp.yml"
+      - "src/**"
+      - ".github/workflows/update-demo-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-demo-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+
+      - name: Install image conversion tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes imagemagick
+
+      - name: Install TRMNL preview CLI
+        run: gem install trmnl_preview --version 0.35.1
+
+      - name: Render demo images
+        run: |
+          trmnlp build --png
+          cp _build/full.png .github/assets/full.png
+          cp _build/half_horizontal.png .github/assets/half-horizontal.png
+          cp _build/half_vertical.png .github/assets/half-vertical.png
+          cp _build/quadrant.png .github/assets/quadrant.png
+
+      - name: Commit updated images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .github/assets/*.png
+          if git diff --cached --quiet; then
+            echo "Demo images are already up to date."
+          else
+            git commit -m "Update demo images"
+            git push
+          fi
