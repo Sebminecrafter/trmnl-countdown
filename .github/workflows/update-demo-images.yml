@@ -35,7 +35,7 @@ jobs:
 
       - name: Render demo images
         run: |
-          trmnlp build --png
+          trmnlp build --png --color-depth 2
           cp _build/full.png .github/assets/full.png
           cp _build/half_horizontal.png .github/assets/half-horizontal.png
           cp _build/half_vertical.png .github/assets/half-vertical.png
